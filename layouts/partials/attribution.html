@@ -131,6 +131,8 @@
 (function(){
   var ENDPOINT = '/functions/v1/submit-lead';
   var t0 = Date.now(), tFirst = 0, keys = 0, ptr = 0;
+  var TZ = ''; try{ TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+  var UA_TZ = /^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/;
   function seen(kind){ return function(e){ if (!e || !e.isTrusted) return; if (!tFirst) tFirst = Date.now(); if (kind === 'k') keys++; else ptr++; }; }
   try{
     addEventListener('keydown', seen('k'), true);
@@ -177,9 +179,43 @@
   }
   function fields(){
     return { g_v: 1, g_ms: Date.now() - t0, g_fill: tFirst ? Date.now() - tFirst : -1,
-             g_keys: keys, g_ptr: ptr, g_hp: hpValue().slice(0, 60) };
+             g_keys: keys, g_ptr: ptr, g_hp: hpValue().slice(0, 60),
+             g_tz: TZ, g_lang: (navigator.language || '').slice(0, 12) };
   }
   window.picsellGuard = { verdict: verdict, fields: fields };
+
+  /* Name-collision notice. Search Console, Aug–Nov 2026: India gives more
+     clicks on the query "picsell" than Ukraine (116 vs 35) plus "picsell app",
+     and those visitors leave demo requests that sales closes as spam. A short
+     note tells them this is a different product before they fill anything.
+     Shown only for Indian time zones, once per browser session. */
+  function notice(){
+    try{
+      if (!/^Asia\/(Kolkata|Calcutta)$/.test(TZ)) return;
+      if (sessionStorage.getItem('picsell_nc') === '1') return;
+    }catch(e){ return; }
+    var b = document.createElement('div');
+    b.className = 'nc-note'; b.setAttribute('role', 'note'); b.lang = 'en';
+    b.innerHTML = '<p><strong>Looking for the Picsell app?</strong> This is a different product. ' +
+      'PICSELL at picsell.ai is business software for consumer-goods manufacturers and distributors: ' +
+      'shelf recognition and field-sales tools. There is no consumer app to download or sign in to here.</p>' +
+      '<button type="button">Got it</button>';
+    var st = document.createElement('style');
+    st.textContent = '.nc-note{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:16px;' +
+      'align-items:center;justify-content:center;padding:14px 16px;background:#101828;color:#fff;' +
+      'font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 -6px 24px rgba(16,24,40,.25)}' +
+      '.nc-note p{margin:0;max-width:820px}.nc-note button{flex:none;border:1px solid rgba(255,255,255,.5);' +
+      'background:transparent;color:#fff;font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer}' +
+      '.nc-note button:hover{background:rgba(255,255,255,.12)}.nc-note button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+      '@media(max-width:640px){.nc-note{flex-direction:column;align-items:flex-start;gap:10px}}';
+    b.querySelector('button').addEventListener('click', function(){
+      try{ sessionStorage.setItem('picsell_nc', '1'); }catch(e){}
+      b.remove();
+    });
+    document.head.appendChild(st); document.body.appendChild(b);
+    try{ (window.dataLayer = window.dataLayer || []).push({ event:'name_collision_notice' }); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice); else notice();
 
   /* 1. guard fields ride along with the attribution payload. */
   try{
@@ -197,7 +233,16 @@
     try{
       var url = typeof input === 'string' ? input : (input && input.url) || '';
       if (url.indexOf(ENDPOINT) !== -1 && init && typeof init.body === 'string'){
-        var why = verdict(JSON.parse(init.body));
+        var parsed = JSON.parse(init.body);
+        var why = verdict(parsed);
+        if (!why && TZ && !UA_TZ.test(TZ)){
+          /* Aug–Nov 2026: 26 of 61 site leads were closed as spam, most from
+             people abroad (India first) who search for another app called
+             Picsell and fill the demo form by mistake. They are real people,
+             so nothing is blocked — the lead just says where it was typed. */
+          parsed.message = ((parsed.message || '') + ' [Часовий пояс відвідувача: ' + TZ + ']').trim();
+          arguments[1] = init = Object.assign({}, init, { body: JSON.stringify(parsed) });
+        }
         if (why){
           try{ (window.dataLayer = window.dataLayer || []).push({ event:'lead_blocked', block_reason: why }); }catch(_){}
           return Promise.resolve(new Response(JSON.stringify({ ok:false, blocked:true }),
