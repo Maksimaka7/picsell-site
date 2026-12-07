@@ -286,6 +286,7 @@
     <div class="sv-case"><p>{{ .text }}</p><a href="{{ .url | relLangURL }}">{{ .link }} →</a></div>
     {{ end }}
 
+    {{ if eq $p.mock "horeca" }}<div class="sv-sec">{{ partial "usage-numbers.html" (dict "page" . "set" "horeca" "bare" true) }}</div>{{ end }}
     <div class="sv-sec sv-faq">
       <h2 style="margin-bottom:20px;">{{ $p.faqTitle }}</h2>
       {{ range $p.faq }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}

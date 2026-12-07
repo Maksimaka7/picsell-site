@@ -9,6 +9,7 @@
 {{ $en := strings.HasPrefix .RelPermalink "/en/" }}
 {{ $shots := or (eq $path "/vision-ai/") (eq $path "/sales-app/") }}
 {{ $lead := in (slice "/vision-ai/" "/sales-app/" "/core/" "/analytics/" "/pricing/" "/integrations/" "/solutions-brands/" "/solutions-distributors/" "/solutions-horeca/" "/roles/" "/roles/merchandiser/" "/roles/sales-rep/" "/roles/supervisor/" "/roles/regional-manager/" "/case-lactalis/" "/case-studies/" "/about/") $path }}
+{{ $nums := in (slice "/vision-ai/" "/sales-app/" "/solutions-brands/" "/solutions-distributors/" "/roles/merchandiser/" "/roles/sales-rep/" "/roles/supervisor/") $path }}
 {{ if or $shots $lead .Params.extraFaq }}
 <div id="pageExtras" data-move="{{ if $shots }}last{{ else }}cta{{ end }}">
   {{ if eq $path "/vision-ai/" }}
@@ -18,6 +19,7 @@
     {{ partial "shots.html" (dict "page" . "set" "sfa") }}
     {{ partial "trust.html" (dict "page" .) }}
   {{ end }}
+  {{ if $nums }}{{ partial "usage-numbers.html" (dict "page" .) }}{{ end }}
   {{ with .Params.extraFaq }}
   <style>
   .px-faq{padding:72px 0 0;}

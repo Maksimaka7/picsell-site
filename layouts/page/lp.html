@@ -114,7 +114,8 @@
     {{/* Product screens, the trust block and the "20 photos" offer — which page
          gets what is decided by lpKey in data/shots.yaml. */}}
     {{ if index site.Data.shots.sets $p.lpKey }}{{ partial "shots.html" (dict "page" . "set" $p.lpKey "bare" true) }}{{ end }}
-    {{ if in site.Data.shots.trust $p.lpKey }}{{ partial "trust.html" (dict "page" . "bare" true) }}{{ end }}
+    {{ if in site.Data.shots.trust $p.lpKey }}{{ partial "trust.html" (dict "page" . "bare" true) }}
+    <div class="lp-sec">{{ partial "usage-numbers.html" (dict "page" . "bare" true) }}</div>{{ end }}
     {{ if in site.Data.shots.offer $p.lpKey }}{{ partial "photo-offer.html" (dict "page" . "style" "box") }}{{ end }}
 
     {{ with .Content }}<article class="lp-sec lp-article">{{ . }}</article>{{ end }}
