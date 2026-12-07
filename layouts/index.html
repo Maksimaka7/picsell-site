@@ -1,4 +1,8 @@
 {{ define "head-extra" }}
+{{/* The video poster is the largest paint on the Ukrainian homepage and sits
+     ~550 lines into the document; without a preload the browser finds it late
+     (mobile LCP 3.9 s against 2.0 s on /en/, which has no poster). */}}
+{{ if not (strings.HasPrefix .RelPermalink "/en/") }}<link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/hero-video-poster-720.webp 720w, /images/hero-video-poster-1280.webp 1280w" imagesizes="(max-width:900px) 92vw, 560px"/>{{ end }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -557,6 +561,8 @@
                   data-title="PICSELL — мерчендайзинг, продажі й аналітика в одному застосунку"
                   aria-label="Відтворити відео: PICSELL — мерчендайзинг, продажі й аналітика в одному застосунку">
             <img src="/images/hero-video-poster.jpg" width="1280" height="720" alt=""
+                 srcset="/images/hero-video-poster-720.webp 720w, /images/hero-video-poster-1280.webp 1280w"
+                 sizes="(max-width:900px) 92vw, 560px"
                  fetchpriority="high" decoding="async">
             <span class="hero-yt-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
