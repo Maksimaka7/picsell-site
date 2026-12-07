@@ -1,0 +1,24 @@
+{{ define "head-extra" }}
+<style>
+.gli{padding:104px 0 72px;background:var(--bg1);}
+.gli h1{font-family:'Geologica',sans-serif;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--t1);margin:0 0 12px;}
+.gli-lead{font-size:18px;line-height:1.6;color:var(--t2);max-width:760px;margin:0 0 32px;}
+.gli-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.gli-c{display:block;background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px 22px;text-decoration:none;transition:border-color .2s;}
+.gli-c:hover{border-color:rgba(0,87,255,.4);}
+.gli-c b{display:block;font-family:'Geologica',sans-serif;font-size:19px;font-weight:800;color:var(--t1);margin-bottom:6px;}
+.gli-c span{display:block;font-size:14.5px;line-height:1.55;color:var(--t2);}
+@media(max-width:900px){.gli{padding:88px 0 48px;}.gli-grid{grid-template-columns:minmax(0,1fr);}}
+</style>
+{{ end }}
+{{ define "main" }}
+<section class="gli"><div class="container">
+  <h1>{{ .Params.h1 }}</h1>
+  <p class="gli-lead">{{ .Params.lead }}</p>
+  <div class="gli-grid">
+    {{ range sort (where site.Pages "Params.layout" "term") "Params.term" }}
+    <a class="gli-c" href="{{ .RelPermalink }}"><b>{{ .Params.term }}</b><span>{{ .Params.definition }}</span></a>
+    {{ end }}
+  </div>
+</div></section>
+{{ end }}
