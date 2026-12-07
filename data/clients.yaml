@@ -7,7 +7,6 @@ list:
   - { key: "henkel", name: "Henkel", file: "henkel.webp", w: 227, h: 132, lh: 34 }
   - { key: "bayadera", name: "Bayadera", file: "bayadera.webp", w: 420, h: 60, lh: 17 }
   - { key: "schwarzkopf", name: "Schwarzkopf", file: "schwarzkopf.webp", w: 219, h: 129, lh: 34 }
-  - { key: "diageo", name: "Diageo", file: "diageo.webp", w: 294, h: 75, lh: 22 }
   - { key: "colgate", name: "Colgate", file: "colgate.webp", w: 293, h: 81, lh: 24 }
   - { key: "masafi", name: "Masafi", file: "masafi.webp", w: 288, h: 113, lh: 30, dark: true }
   - { key: "borjomi", name: "IDS Borjomi", file: "borjomi.webp", w: 148, h: 132, lh: 38 }
