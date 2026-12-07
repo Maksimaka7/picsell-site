@@ -1,0 +1,18 @@
+{{/* Price, free integration and the pilot right under the hero buttons. Ad and
+     search visitors on these pages left within a minute (37–56 s against 214 s
+     on Vision AI); the three facts a buyer checks first were several screens
+     down or on other pages. Numbers mirror partials/price-glance.html. */}}
+{{ $en := strings.HasPrefix .page.RelPermalink "/en/" }}
+{{ $price := .price | default "₴1 400" }}
+<style>
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:var(--t2);}
+.hero-facts li{display:flex;align-items:baseline;gap:7px;}
+.hero-facts li:before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--blue);transform:translateY(-2px);}
+.hero-facts b{color:var(--t1);font-weight:600;}
+.hero-facts a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+</style>
+<ul class="hero-facts">
+  <li><span><b>{{ $price }}</b> {{ if $en }}per seat a month{{ else }}за місце на місяць{{ end }} · <a href="{{ if $en }}/en/pricing/{{ else }}/pricing/{{ end }}">{{ if $en }}all prices{{ else }}усі ціни{{ end }}</a></span></li>
+  <li><span>{{ if $en }}Integration with 1C, BAS, SAP and training are <b>free</b>{{ else }}Інтеграція з 1С, BAS, SAP і навчання — <b>безкоштовно</b>{{ end }}</span></li>
+  <li><span>{{ if $en }}<b>30-day pilot</b> on 50 outlets{{ else }}<b>Пілот 30 днів</b> на 50 точках{{ end }}</span></li>
+</ul>
