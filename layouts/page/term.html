@@ -1,0 +1,49 @@
+{{ define "head-extra" }}
+{{/* One glossary term. The definition is the first sentence on the page and is
+     repeated in DefinedTerm JSON-LD: search and AI overviews quote exactly that
+     sentence for "X це" queries (see SITE-GROWTH-AUDIT-2026-12-07, competitors
+     take most of their organic traffic from such pages). */}}
+<style>
+.gl{padding:104px 0 72px;background:var(--bg1);}
+.gl-in{max-width:760px;margin:0 auto;}
+.gl-bc{font-size:13px;color:var(--t3);margin-bottom:22px;}
+.gl-bc a{color:var(--t3);}
+.gl h1{font-family:'Geologica',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;letter-spacing:-.02em;color:var(--t1);margin:0 0 18px;}
+.gl-def{font-size:19px;line-height:1.6;color:var(--t1);background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 14px 14px 0;padding:18px 22px;margin:0 0 28px;}
+.gl-body{font-size:17px;line-height:1.75;color:var(--t2);}
+.gl-body h2{font-family:'Geologica',sans-serif;font-size:clamp(21px,2.6vw,27px);font-weight:800;color:var(--t1);margin:36px 0 12px;line-height:1.2;}
+.gl-body p{margin:0 0 16px;}
+.gl-body ul,.gl-body ol{margin:0 0 16px 22px;}
+.gl-body ul{list-style:disc;}.gl-body ol{list-style:decimal;}
+.gl-body li{margin-bottom:6px;}
+.gl-body strong{color:var(--t1);}
+.gl-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;}
+.gl-body table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;}
+.gl-body th,.gl-body td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;}
+.gl-body th{background:var(--bg3);color:var(--t1);}
+.gl-cta{margin:36px 0 0;background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:24px;}
+.gl-cta b{display:block;font-family:'Geologica',sans-serif;font-size:20px;font-weight:800;color:var(--t1);margin-bottom:6px;}
+.gl-cta p{font-size:15.5px;line-height:1.6;color:var(--t2);margin:0 0 16px;}
+.gl-rel{margin:32px 0 0;font-size:15px;color:var(--t2);}
+.gl-rel a{display:inline-block;margin:6px 8px 0 0;padding:6px 14px;border:1px solid var(--border);border-radius:999px;color:var(--t1);background:var(--bg3);}
+@media(max-width:900px){.gl{padding:88px 0 48px;}.gl-def{font-size:17px;}}
+</style>
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "DefinedTerm" "name" .Params.term "description" .Params.definition "url" .Permalink "inDefinedTermSet" (dict "@type" "DefinedTermSet" "name" "Словник FMCG PICSELL" "url" ("/slovnyk/" | absURL)) | jsonify | safeJS }}
+</script>
+{{ end }}
+{{ define "main" }}
+<section class="gl"><div class="container"><div class="gl-in">
+  <div class="gl-bc"><a href="/">PICSELL</a> › <a href="/slovnyk/">Словник FMCG</a> › {{ .Params.term }}</div>
+  <h1>{{ .Params.h1 }}</h1>
+  <p class="gl-def">{{ .Params.definition }}</p>
+  <div class="gl-body">{{ .Content }}</div>
+  {{ with .Params.cta }}
+  <div class="gl-cta"><b>{{ .title }}</b><p>{{ .text }}</p><a href="{{ .href }}" class="btn btn-p">{{ .button }} →</a></div>
+  {{ end }}
+  <div class="gl-rel">Повʼязані терміни:<br>
+    {{ $self := . }}{{ range .Params.related }}{{ with site.GetPage (printf "/slovnyk/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Params.term }}</a>{{ end }}{{ end }}
+    <a href="/slovnyk/">Усі терміни</a>
+  </div>
+</div></div></section>
+{{ end }}

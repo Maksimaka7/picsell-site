@@ -35,6 +35,9 @@ Key facts:
 - [Pricing](https://picsell.ai/en/pricing/)
 - [Book a demo](https://picsell.ai/en/demo/)
 
+## FMCG glossary (Ukrainian)
+- https://picsell.ai/slovnyk/ — short definitions with formulas and examples: РРЦ, демпінг, дистрибуція, out of stock (OOS), планограма, трейд-маркетинг, HoReCa, мерчандайзинг, золота полиця, фотозвіт.
+
 ## Questions buyers ask
 - What does PICSELL cost? Per seat per month by role: merchandiser ₴1,400, sales rep ₴1,400, supervisor ₴1,000, other user ₴900; administrators free; annual contract −20%. Setup, training and integration are free.
 - Is there a trial? Yes: a 30-day pilot on 50 outlets. Before that, a team can email 20 shelf photos to info@picsell.ai and see what Vision AI recognises on them.
