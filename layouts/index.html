@@ -262,6 +262,10 @@
 .h-anim{opacity:0;animation:hFadeUp .75s ease forwards;}
 .h-d1{animation-delay:.08s;}.h-d2{animation-delay:.2s;}.h-d3{animation-delay:.34s;}
 .h-d4{animation-delay:.48s;}.h-d5{animation-delay:.63s;}.h-d6{animation-delay:.78s;}
+/* Phones: the hero is the largest paint, so it shows at once instead of fading in. */
+@media(max-width:900px){
+  #hero .h-anim{opacity:1;animation:none;}
+}
 .float-anim{animation:float 4s ease-in-out infinite;}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.in{opacity:1;transform:translateY(0);}

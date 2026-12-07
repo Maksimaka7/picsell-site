@@ -1,9 +1,11 @@
 # Search engines and AI assistants are welcome: PICSELL wants to be found
 # when people ask ChatGPT, Gemini, Copilot, Perplexity or Claude about
 # retail execution, shelf recognition and field sales for FMCG.
+# /admin/ is not disallowed here on purpose: a disallowed URL can still be listed
+# in search (it was). It is kept out with an X-Robots-Tag: noindex header instead
+# (netlify.toml), which a crawler can only see if it is allowed to fetch the page.
 User-agent: *
 Allow: /
-Disallow: /admin/
 
 # Named explicitly so a future blanket rule cannot shut them out by accident.
 User-agent: Bingbot
@@ -19,6 +21,5 @@ User-agent: Claude-User
 User-agent: Claude-SearchBot
 User-agent: Applebot
 Allow: /
-Disallow: /admin/
 
 Sitemap: https://picsell.ai/sitemap.xml
