@@ -1,0 +1,45 @@
+{{/* "PICSELL in numbers": what the platform actually did in 2026, in place of
+     named testimonials, which clients have not agreed to. Figures come from
+     the PICSELL database as counted for the owners' meeting (26.11.2026):
+     totals across all client companies, 1 Jan – 26 Nov 2026. Update the
+     numbers and the period together; never round up.
+     Usage: {{ partial "usage-numbers.html" (dict "page" .) }}
+            + "set" "horeca" for the menu-analysis figures
+            + "bare" true inside a .lp-sec / .sv-sec container */}}
+{{ $en := strings.HasPrefix .page.RelPermalink "/en/" }}
+{{ $horeca := eq .set "horeca" }}
+<style>
+.un{padding:64px 0;}
+.un.un-bare{padding:0;}
+.un h2,.un h3{font-family:'Geologica',sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;color:var(--t1);margin:0 0 6px;}
+.un-sub{font-size:15px;line-height:1.55;color:var(--t2);margin:0 0 22px;}
+.un-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.un-t{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,30,55,.04),0 10px 26px rgba(15,30,55,.05);}
+.un-t b{display:block;font-family:'Geologica',sans-serif;font-size:32px;font-weight:800;line-height:1.1;color:var(--blue);white-space:nowrap;}
+.un-t span{display:block;font-size:14px;line-height:1.45;color:var(--t2);margin-top:6px;}
+.un-note{font-size:12.5px;color:var(--t3);margin:14px 0 0;}
+@media(max-width:900px){.un{padding:44px 0;}.un-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.un-t{padding:16px;}.un-t b{font-size:26px;}}
+</style>
+{{ if .bare }}<div class="un un-bare">{{ else }}<section class="un"><div class="container">{{ end }}
+{{ if $horeca }}
+  <h2>{{ if $en }}What the menu analyser has already processed{{ else }}Що аналізатор меню вже розібрав{{ end }}</h2>
+  <p class="un-sub">{{ if $en }}Venues in seven regions of Ukraine, from menus on websites, in PDF files and on photos.{{ else }}Заклади в семи регіонах України — меню із сайтів, PDF-файлів і фото.{{ end }}</p>
+  <div class="un-grid">
+    <div class="un-t"><b>2 410</b><span>{{ if $en }}venue menus analysed{{ else }}меню закладів проаналізовано{{ end }}</span></div>
+    <div class="un-t"><b>71 298</b><span>{{ if $en }}alcohol items with price in the base{{ else }}алкогольних позицій із ціною в базі{{ end }}</span></div>
+    <div class="un-t"><b>43 347</b><span>{{ if $en }}cocktails broken down by ingredient{{ else }}коктейлів розібрано за інгредієнтами{{ end }}</span></div>
+    <div class="un-t"><b>7</b><span>{{ if $en }}regions: Kyiv, Odesa, Lviv, Dnipro, Kharkiv, Rivne, Zhytomyr{{ else }}регіонів: Київ, Одеса, Львів, Дніпро, Харків, Рівне, Житомир{{ end }}</span></div>
+  </div>
+  <p class="un-note">{{ if $en }}PICSELL menu analyser, November 2026.{{ else }}Аналізатор меню PICSELL, листопад 2026.{{ end }}</p>
+{{ else }}
+  <h2>{{ if $en }}PICSELL in numbers: January–November 2026{{ else }}PICSELL у цифрах: січень–листопад 2026{{ end }}</h2>
+  <p class="un-sub">{{ if $en }}What field teams did in the system this year, all client companies together.{{ else }}Що польові команди зробили в системі за цей рік — усі компанії-клієнти разом.{{ end }}</p>
+  <div class="un-grid">
+    <div class="un-t"><b>{{ if $en }}315K{{ else }}315 тис.{{ end }}</b><span>{{ if $en }}outlet visits, 59% more than a year earlier{{ else }}візитів у торгові точки, на 59% більше, ніж торік{{ end }}</span></div>
+    <div class="un-t"><b>{{ if $en }}4.6M{{ else }}4,6 млн{{ end }}</b><span>{{ if $en }}photos from the field{{ else }}фото з полів{{ end }}</span></div>
+    <div class="un-t"><b>{{ if $en }}338K{{ else }}338 тис.{{ end }}</b><span>{{ if $en }}orders placed in the app{{ else }}замовлень оформлено в застосунку{{ end }}</span></div>
+    <div class="un-t"><b>{{ if $en }}76.7K{{ else }}76,7 тис.{{ end }}</b><span>{{ if $en }}retail outlets in the system{{ else }}торгових точок у системі{{ end }}</span></div>
+  </div>
+  <p class="un-note">{{ if $en }}PICSELL database, 1 January – 26 November 2026.{{ else }}База PICSELL, 1 січня – 26 листопада 2026.{{ end }}</p>
+{{ end }}
+{{ if .bare }}</div>{{ else }}</div></section>{{ end }}
