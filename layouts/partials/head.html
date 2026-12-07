@@ -53,7 +53,7 @@
   "url": "https://picsell.ai",
   "logo": "https://picsell.ai/images/Logo-3.svg",
   "email": "info@picsell.ai",
-  "description": "Ukrainian retail-execution platform for FMCG manufacturers and distributors: Vision AI shelf recognition, field sales automation (SFA), online price monitoring (Digital Shelf) and HoReCa menu analytics. Clients include Lactalis, Henkel, Schwarzkopf, Diageo, Colgate, Bayadera, Masafi and IDS Borjomi.",
+  "description": "Ukrainian retail-execution platform for FMCG manufacturers and distributors: Vision AI shelf recognition, field sales automation (SFA), online price monitoring (Digital Shelf) and HoReCa menu analytics. Clients include Lactalis, Henkel, Schwarzkopf, Colgate, Bayadera, Masafi and IDS Borjomi.",
   "areaServed": { "@type": "Country", "name": "Ukraine" },
   "knowsAbout": ["retail execution", "shelf image recognition", "merchandising", "sales force automation", "price monitoring", "HoReCa menu analytics", "FMCG"],
   "parentOrganization": { "@type": "Organization", "name": "Imperia Holding" },
@@ -114,23 +114,36 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K4T96TN5');</script>
+<!-- Google Tag Manager + GA4: queued at once, fetched late -->
+{{/* On a phone the two tag scripts (and everything GTM injects) cost the page
+     its first seconds: mobile Lighthouse scored the live homepage 58 with an
+     LCP of 5.7 s, and 91 / 2.4 s with these scripts out of the way. The
+     dataLayer and gtag() exist from the first line, so every event and the
+     landing URL (gclid, UTM) are queued and delivered once the scripts arrive:
+     on the first touch, scroll, key or pointer move, or 2.5 s after load. */}}
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+gtag('js',new Date());
+gtag('config','G-E1ST422HF4');
+(function(w,d){
+  var done=false,ev=['pointerdown','touchstart','keydown','scroll','mousemove'];
+  function add(src){var s=d.createElement('script');s.async=true;s.src=src;d.head.appendChild(s);}
+  function go(){
+    if(done)return;done=true;
+    ev.forEach(function(e){w.removeEventListener(e,go,{passive:true});});
+    add('https://www.googletagmanager.com/gtm.js?id=GTM-K4T96TN5');
+    add('https://www.googletagmanager.com/gtag/js?id=G-E1ST422HF4');
+  }
+  ev.forEach(function(e){w.addEventListener(e,go,{passive:true});});
+  function later(){setTimeout(go,2500);}
+  if(d.readyState==='complete')later();else w.addEventListener('load',later);
+})(window,document);
+</script>
 <!-- End Google Tag Manager -->
 {{ partial "attribution.html" . }}
 
-<!-- Google Analytics 4 (direct) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E1ST422HF4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-E1ST422HF4');
-</script>
 
 <!-- Theme color (light on homepage, dark elsewhere) -->
 <meta name="theme-color" content="{{ if .IsHome }}#FAFBFC{{ else }}#08080a{{ end }}"/>

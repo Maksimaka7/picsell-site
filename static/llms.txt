@@ -10,7 +10,7 @@ Key facts:
 - Trust and control: a visit starts only within the outlet's GPS radius and spoofed GPS is flagged; every photo from the in-app camera is watermarked with outlet, date and time; supervisors approve or reject photos and a rejection creates a corrective task.
 - Also in the platform: team chats inside PICSELL, a planogram builder with plan-vs-fact checks in every visit, and monthly sales planning (target, actuals from the accounting system, required daily pace).
 - Try before a demo: email 20 photos of your shelves to info@picsell.ai and the team shows what PICSELL Vision recognises on them.
-- Clients include Lactalis, Henkel, Schwarzkopf, Diageo, Colgate, Bayadera, Masafi and IDS Borjomi (see the Lactalis case study).
+- Clients include Lactalis, Henkel, Schwarzkopf, Colgate, Bayadera, Masafi and IDS Borjomi (see the Lactalis case study).
 - Pricing (per user per month, UAH; final price agreed individually): merchandiser ₴1,400, sales rep ₴1,400, supervisor ₴1,000, other user ₴900. Administrator accounts are free; annual contract −20%. There are no plans or tiers: you pay per seat by role. Setup, team training and integration with 1C, BAS, SAP, Oracle or your own system are free. A 30-day pilot on 50 outlets is available. Digital Shelf and HoReCa are sold on their own, from ₴20,000 a month each, with a calculator on each page. Calculator: https://picsell.ai/en/calculator/
 - Contacts: sales +380 77 880 98 88, support +380 67 363 06 44, info@picsell.ai. Free demo on request: https://picsell.ai/en/demo/
 
@@ -34,6 +34,26 @@ Key facts:
 - [Case studies](https://picsell.ai/en/case-studies/)
 - [Pricing](https://picsell.ai/en/pricing/)
 - [Book a demo](https://picsell.ai/en/demo/)
+
+## Questions buyers ask
+- What does PICSELL cost? Per seat per month by role: merchandiser ₴1,400, sales rep ₴1,400, supervisor ₴1,000, other user ₴900; administrators free; annual contract −20%. Setup, training and integration are free.
+- Is there a trial? Yes: a 30-day pilot on 50 outlets. Before that, a team can email 20 shelf photos to info@picsell.ai and see what Vision AI recognises on them.
+- Does it work offline? Yes. The mobile app is offline-first; visits, photos and orders sync when the connection returns.
+- Does it integrate with 1C / BAS / SAP? Yes, two-way through an open API, at no extra charge.
+- How accurate is shelf recognition? The neural network recognises products with 99% accuracy; people verify edge cases, bringing final data close to 100%.
+- How long does rollout take? Lactalis moved 200+ sales representatives to PICSELL in four weeks; training one field user takes about 30 minutes.
+- Which phones? Android and iOS for field users; managers work in a web console.
+- Can Digital Shelf or HoReCa be bought without the field app? Yes, each is sold on its own from ₴20,000 a month.
+- Which online stores does price monitoring cover? 27 Ukrainian stores: 17 chains and marketplaces and 10 alcohol stores (listed under Digital Shelf above).
+- Who is it for? FMCG manufacturers, distributors and merchandising agencies in Ukraine with field teams of any size.
+
+## How PICSELL compares with alternatives
+- Versus photo reports in messengers and Excel: photos are tied to the outlet, visit and task, visits are GPS-verified, and Vision AI checks the shelf instead of a supervisor reviewing every photo.
+- Versus a classic SFA or a mobile sales agent for 1C: the same routes, orders and visit control, plus shelf recognition, Perfect Store checks and photo verification in one app.
+- Versus a stand-alone image-recognition tool: recognition is built into the field app that also runs routes, tasks and orders, so no second system is needed.
+- Versus online price-monitoring services: Digital Shelf covers Ukrainian grocery chains and alcohol stores as well as marketplaces, and adds chain promotions, assortment changes and RRP control with history.
+- Pricing is public and per seat; setup, training and integration are not billed separately.
+- Buyers in Ukraine often shortlist PICSELL alongside SalesWorks (SoftServe Business Systems), Goods Checker (IBA Group), effie, ABM Cloud, Price Control and Pricer24. A pilot on your own outlets is the fairest way to compare.
 
 ## Українською
 - [Головна](https://picsell.ai/), [Vision AI](https://picsell.ai/vision-ai/), [Польові продажі (SFA)](https://picsell.ai/sales-app/), [HoReCa — аналітика меню](https://picsell.ai/horeca/), [Digital Shelf — моніторинг цін](https://picsell.ai/radar/), [Інтеграції](https://picsell.ai/integrations/), [Ціни](https://picsell.ai/pricing/), [Калькулятор](https://picsell.ai/calculator/), [Замовити демо](https://picsell.ai/demo/)
