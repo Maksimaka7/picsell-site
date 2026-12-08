@@ -99,7 +99,7 @@
         <li><a href="{{ "/pricing/" | relLangURL }}">{{ if strings.HasPrefix .RelPermalink "/en/" }}Pricing{{ else }}Ціни{{ end }}</a></li>
         <li><a href="{{ "/case-studies/" | relLangURL }}">{{ if strings.HasPrefix .RelPermalink "/en/" }}Cases{{ else }}Кейси{{ end }}</a></li>
         <li><a href="{{ "/blog/" | relLangURL }}">Blog</a></li>
-        {{ if not (strings.HasPrefix .RelPermalink "/en/") }}<li><a href="/slovnyk/">Словник FMCG</a></li>{{ end }}
+        {{ if not (strings.HasPrefix .RelPermalink "/en/") }}<li><a href="/slovnyk/">Словник FMCG</a></li><li><a href="/porivnyannya/">Порівняння</a></li>{{ end }}
         <li><a href="{{ "/about/" | relLangURL }}">{{ if strings.HasPrefix .RelPermalink "/en/" }}About{{ else }}Про нас{{ end }}</a></li>
         <li><a href="{{ "/demo/" | relLangURL }}">{{ if strings.HasPrefix .RelPermalink "/en/" }}Demo{{ else }}Демо{{ end }}</a></li>
         <li><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
