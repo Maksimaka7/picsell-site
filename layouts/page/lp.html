@@ -85,7 +85,8 @@
         <div class="lp-stats">
           {{ range $p.stats }}<div class="lp-stat"><b>{{ .v }}</b><span>{{ .t }}</span></div>{{ end }}
         </div>
-        <div class="lp-proof-note">Кейс Lactalis — <a href="/case-lactalis/" style="color:var(--blue);">як це було</a></div>
+        {{ partial "hero-facts.html" (dict "page" .) }}
+        <div class="lp-proof-note" style="margin-top:14px">Кейс Lactalis — <a href="/case-lactalis/" style="color:var(--blue);">як це було</a></div>
       </div>
 
       <div class="lp-card" id="lpCard">
@@ -131,7 +132,7 @@
       <h3>Як запускаємо</h3>
       <div class="lp-grid3 lp-steps">
         <div class="lp-box"><b>Демо на ваших даних</b><p>Показуємо PICSELL на ваших точках і SKU — 30 хвилин онлайн.</p></div>
-        <div class="lp-box"><b>Пілот на 2–4 тижні</b><p>Налаштовуємо асортимент, маршрути й звіти. Навчання агента — близько 30 хвилин.</p></div>
+        <div class="lp-box"><b>Пілот 30 днів на 50 точках</b><p>Налаштовуємо асортимент, маршрути й звіти. Навчання агента — близько 30 хвилин.</p></div>
         <div class="lp-box"><b>Масштаб на всю команду</b><p>Підключаємо всі регіони. Lactalis повністю перейшов на PICSELL за 4 тижні.</p></div>
       </div>
     </div>
