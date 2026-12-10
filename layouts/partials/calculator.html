@@ -216,7 +216,8 @@
         /* Same hole as the homepage CTA: a lead-capture button with no <form>,
            so no submit listener ever saw it. Separate label so calculator
            requests stay distinguishable from demo requests in GA4. */
-        if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'calculator',value:1,currency:'USD'});
+        if(window.picsellUserData)picsellUserData(email,'');
+      if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'calculator',value:1,currency:'USD'});
         if(window.picsellAttr)window.picsellAttr.push('calculator');
         /* Meta pixel (loaded by GTM) — custom event requested by the ads team. */
         if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'calculator'});

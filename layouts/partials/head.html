@@ -127,6 +127,19 @@ function gtag(){dataLayer.push(arguments);}
 dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 gtag('js',new Date());
 gtag('config','G-E1ST422HF4');
+/* Enhanced conversions for leads (Google Ads, turned on 10 Dec 2026): hand the
+   Google tag the email and phone the visitor typed into a lead form, right
+   before generate_lead. The tag hashes them itself. Ukrainian numbers typed
+   without a country code are completed to +380. */
+window.picsellUserData=function(email,phone){
+  try{
+    var u={},e=(email||'').trim().toLowerCase(),d=(phone||'').replace(/\D/g,'');
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))u.email=e;
+    if(d.length===10&&d.charAt(0)==='0')d='38'+d;else if(d.length===9)d='380'+d;
+    if(d.length>=11&&d.length<=15)u.phone_number='+'+d;
+    if(u.email||u.phone_number)gtag('set','user_data',u);
+  }catch(x){}
+};
 (function(w,d){
   var done=false,ev=['pointerdown','touchstart','keydown','scroll','mousemove'];
   function add(src){var s=d.createElement('script');s.async=true;s.src=src;d.head.appendChild(s);}
