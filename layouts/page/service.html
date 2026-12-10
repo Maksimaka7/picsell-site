@@ -334,6 +334,7 @@
     }).then(function(res){
       if(!res.ok){fail(EN?'Something went wrong. Try again.':'Щось пішло не так. Спробуйте ще раз.');return;}
       document.getElementById('svFields').style.display='none';document.getElementById('lpDone').style.display='block';
+      if(window.picsellUserData)picsellUserData('',phone);
       if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:label,value:1,currency:'USD'});
       if(window.picsellAttr)window.picsellAttr.push(label);
       if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:label});

@@ -34,6 +34,8 @@
          not a lead — keep it out of the GA4 conversion too. */
       var nm = demoForm.querySelector('[name="name"]');
       if (window.picsellGuard && window.picsellGuard.verdict({ full_name: nm ? nm.value : '' })) return;
+      var em = demoForm.querySelector('[name="email"]'), ph = demoForm.querySelector('[name="phone"]');
+      if (window.picsellUserData) picsellUserData(em ? em.value : '', ph ? ph.value : '');
       gtag('event', 'generate_lead', {
         'event_category': 'conversion',
         'event_label': 'demo_request',

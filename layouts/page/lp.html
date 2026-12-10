@@ -180,6 +180,7 @@
     }).then(function(res){
       if(!res.ok){fail('Щось пішло не так. Спробуйте ще раз.');return;}
       document.getElementById('lpFields').style.display='none';document.getElementById('lpDone').style.display='block';
+      if(window.picsellUserData)picsellUserData('',phone);
       if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'landing_'+key,value:1,currency:'USD'});
       if(window.picsellAttr)window.picsellAttr.push('landing_'+key);
       if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'landing_'+key});

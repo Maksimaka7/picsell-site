@@ -53,6 +53,7 @@
     }).then(function(res){
       if(!res.ok){fail(EN?'Something went wrong. Try again.':'Щось пішло не так. Спробуйте ще раз.');return;}
       box.classList.add('sent');
+      if(window.picsellUserData)picsellUserData(email,'');
       if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'pricing_email',value:1,currency:'USD'});
       if(window.picsellAttr)window.picsellAttr.push('pricing_email');
       if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'pricing_email'});

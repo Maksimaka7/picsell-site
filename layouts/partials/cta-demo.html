@@ -100,7 +100,8 @@
         document.getElementById('ctaFields').style.display='none';document.getElementById('ctaSuccess').style.display='block';
         /* Fired here, not on a submit listener: the homepage CTA has no <form>,
            and this branch only runs when submit-lead accepted the lead. */
-        if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'homepage_demo',value:1,currency:'USD'});
+        if(window.picsellUserData)picsellUserData('',phone);
+      if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'homepage_demo',value:1,currency:'USD'});
         if(window.picsellAttr)window.picsellAttr.push('homepage_demo');
         /* Meta pixel (loaded by GTM) — custom event requested by the ads team. */
         if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'homepage_demo'});
