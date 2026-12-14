@@ -73,6 +73,37 @@
     if (now.kind !== 'direct' || !read(K_LAST)) write(K_LAST, now);
   }
 
+  /* Entry page of the CURRENT visit (path only). first/last touch above keep
+     the page of an earlier visit for 90 days, so a lead that came back and
+     entered on /radar/ was stored in the CRM with the homepage as its landing
+     page. A visit starts on an external or campaign arrival, or after 30
+     minutes without a page view; internal navigation keeps the entry. */
+  var K_VISIT = 'picsell_visit';
+  function visitEntry(){
+    try{
+      var v = JSON.parse(sessionStorage.getItem(K_VISIT) || 'null'), t = Date.now();
+      var fresh = !v || !v.p || t - (v.t || 0) > 18e5 || now.kind === 'campaign' || (refHost && !internal);
+      if (fresh) v = { p: location.pathname };
+      v.t = t;
+      sessionStorage.setItem(K_VISIT, JSON.stringify(v));
+      return v.p;
+    }catch(e){ return ''; }
+  }
+  var ENTRY = visitEntry();
+
+  /* GA4 ids from its own cookies, so a CRM lead can be matched to its GA4
+     session. Absent cookies (blocked, consent, GA not loaded yet) → no field. */
+  function gaIds(){
+    var out = {};
+    try{
+      var c = ckGet('_ga'), m = c && c.match(/^GA\d+\.\d+\.(\d+\.\d+)$/);
+      if (m) out.ga_client_id = m[1];
+      var s = ckGet('_ga_E1ST422HF4'), n = s && (s.match(/^GS1\.\d+\.(\d+)\./) || s.match(/^GS2\.\d+\.s(\d+)/));
+      if (n) out.ga_session_id = n[1];
+    }catch(e){}
+    return out;
+  }
+
   window.picsellAttr = {
     first: function(){ return read(K_FIRST); },
     last:  function(){ return read(K_LAST) || read(K_FIRST); },
@@ -93,6 +124,8 @@
       out.utm_content = out.lt_content;
       out.landing_page = out.ft_landing || location.href;
       out.referrer = out.ft_referrer;
+      if (ENTRY) out.visit_entry_url = ENTRY;
+      var g = gaIds(), k; for (k in g) out[k] = g[k];
       return out;
     },
     /* GTM: one push per successful send. */
