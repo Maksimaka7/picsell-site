@@ -1,0 +1,73 @@
+{{/* Lead-form funnel steps for GA4. One set of events for every lead form on
+     the site, so the report shows where a visitor stops:
+       lead_form_view    the form came into view
+       lead_form_start   first character typed into any of its fields
+       lead_form_field   a field was left filled in (once per field)
+       lead_form_submit  the send button was pressed (with which fields were empty)
+       generate_lead     the lead was accepted (fired by each form itself)
+     Only field names are sent, never what the visitor typed.
+     GA4's own form_start only sees real <form> tags, i.e. the /demo/ page;
+     the homepage, calculator, landing and service forms are buttons. */}}
+<script>
+(function(){
+  var FORMS=[
+    {id:'demo',btn:'#demoForm [type="submit"]',f:{name:'#df-name',company:'#df-company',phone:'#df-phone',email:'#df-email'}},
+    {id:'homepage',btn:'#ctaSubmit',f:{name:'#ctaName',phone:'#ctaPhone',company:'#ctaCompany'}},
+    {id:'calculator',btn:'#calcSubmit',f:{email:'#calcEmail'}},
+    {id:'landing',btn:'#lpSubmit',f:{name:'#lpName',phone:'#lpPhone',company:'#lpCompany'}},
+    {id:'service',btn:'#svSubmit',f:{name:'#svName',phone:'#svPhone',company:'#svCompany'}}
+  ];
+  function send(ev,p){
+    try{ if(typeof window.gtag==='function') gtag('event',ev,p); }catch(x){}
+  }
+  function wire(id,btn,fields){
+    var started=false,seen={},names=Object.keys(fields);
+    if(!btn) return;
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++) if(es[i].isIntersecting){
+          send('lead_form_view',{form_id:id});
+          io.disconnect();
+          break;
+        }
+      },{threshold:0.5});
+      io.observe(btn);
+    }
+    names.forEach(function(n){
+      var el=fields[n];
+      if(!el) return;
+      el.addEventListener('input',function(){
+        if(started) return;
+        started=true;
+        send('lead_form_start',{form_id:id,field:n});
+      });
+      el.addEventListener('blur',function(){
+        if(seen[n]||!el.value||!el.value.trim()) return;
+        seen[n]=true;
+        send('lead_form_field',{form_id:id,field:n});
+      });
+    });
+    btn.addEventListener('click',function(){
+      var empty=[];
+      names.forEach(function(n){ var el=fields[n]; if(el&&!(el.value&&el.value.trim())) empty.push(n); });
+      send('lead_form_submit',{form_id:id,empty_fields:empty.join(',')||'none'});
+    });
+  }
+  function init(){
+    FORMS.forEach(function(c){
+      var btn=document.querySelector(c.btn);
+      if(!btn) return;
+      var fields={};
+      Object.keys(c.f).forEach(function(n){ fields[n]=document.querySelector(c.f[n]); });
+      wire(c.id,btn,fields);
+    });
+    /* "Prices and deck by email" strip: can appear more than once on a page. */
+    var eo=document.querySelectorAll('.eo-btn');
+    for(var i=0;i<eo.length;i++){
+      var wrap=eo[i].parentNode, inp=wrap?wrap.querySelector('.eo-input'):null;
+      if(inp) wire('pricing_email',eo[i],{email:inp});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
