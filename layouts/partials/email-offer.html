@@ -56,7 +56,7 @@
       if(window.picsellUserData)picsellUserData(email,'');
       if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'pricing_email',value:1,currency:'USD'});
       if(window.picsellAttr)window.picsellAttr.push('pricing_email');
-      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'pricing_email'});
+      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'pricing_email'});fbq('track','Lead',{form_name:'pricing_email'});
     }).catch(function(){fail(EN?'Network error. Try again.':'Помилка мережі. Спробуйте ще раз.');});
   });
 })();

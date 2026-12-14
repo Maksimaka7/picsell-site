@@ -183,7 +183,7 @@
       if(window.picsellUserData)picsellUserData('',phone);
       if(window.gtag)gtag('event','generate_lead',{event_category:'conversion',event_label:'landing_'+key,value:1,currency:'USD'});
       if(window.picsellAttr)window.picsellAttr.push('landing_'+key);
-      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'landing_'+key});
+      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'landing_'+key});fbq('track','Lead',{form_name:'landing_'+key});
     }).catch(function(){fail('Помилка мережі. Спробуйте ще раз.');});
   });
 })();

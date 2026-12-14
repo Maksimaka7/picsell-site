@@ -465,7 +465,7 @@ function submitDemoForm(form) {
       if(window.picsellAttr)window.picsellAttr.push('demo_request');
       /* Meta pixel (loaded by GTM) — custom event requested by the ads team. Fired on
          submit-lead's success, like lead_submit: that is where the lead reaches the CRM. */
-      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'demo_request'});
+      if(typeof window.fbq==='function')fbq('trackCustom','fb_generate_lead',{form_name:'demo_request'});fbq('track','Lead',{form_name:'demo_request'});
     }).catch(function(){});
   }catch(e){}
 }
