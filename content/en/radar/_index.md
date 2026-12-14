@@ -9,9 +9,9 @@ keywords: "competitor price monitoring Ukraine, online price monitoring, price s
 type: "page"
 layout: "service"
 url: "/en/radar/"
-eyebrow: "PICSELL Digital Shelf · price monitoring"
+eyebrow: "Digital Shelf · for brands and distributors"
 headline: "Prices, promotions and availability of your products in <em>27 online stores</em> — every day"
-lead: "We collect prices, discounts, availability and promotions from the sites and apps of Ukrainian retail chains and marketplaces, keep the full history and show deviations from the RRP in Power BI reports. No manual checking of sites, no spreadsheets."
+lead: "A service for manufacturers, importers and distributors: we collect prices, discounts, availability and promotions from the sites and apps of Ukrainian retail chains and marketplaces, keep the full history and show deviations from the RRP in Power BI reports. No manual checking of sites, no spreadsheets."
 points:
   - "Price, discounted price and availability — for every product in every store"
   - "RRP with validity dates: see who sells below the recommended price, and when"
