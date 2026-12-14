@@ -64,6 +64,7 @@ Key facts:
 
 ## Українською
 - [Головна](https://picsell.ai/), [Vision AI](https://picsell.ai/vision-ai/), [Польові продажі (SFA)](https://picsell.ai/sales-app/), [HoReCa — аналітика меню](https://picsell.ai/horeca/), [Digital Shelf — моніторинг цін](https://picsell.ai/radar/), [Інтеграції](https://picsell.ai/integrations/), [Ціни](https://picsell.ai/pricing/), [Калькулятор](https://picsell.ai/calculator/), [Замовити демо](https://picsell.ai/demo/)
+- [Контроль РРЦ в інтернет-магазинах: 6 кроків для виробника](https://picsell.ai/blog/kontrol-rrc/): що дозволяє закон, які дані збирати, як розбирати відхилення
 
 ## Optional
 - [Blog](https://picsell.ai/en/blog/): Vision AI, OSA / out-of-stock, Perfect Store audits, SFA productivity, HoReCa trends
