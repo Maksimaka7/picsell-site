@@ -8,7 +8,7 @@ url: "/slovnyk/dystrybutsiya/"
 term: "Дистрибуція"
 h1: "Дистрибуція — що це і як її вимірюють"
 definition: "Дистрибуція — це система, якою товар потрапляє від виробника до торгових точок, а також показник того, у якій частині цих точок він присутній."
-related: ["out-of-stock", "merchandayzynh", "rrc"]
+related: ["out-of-stock", "merchandayzynh", "rrc", "chyslova-i-zvazhena-dystrybutsiya", "sell-in-sell-out"]
 cta: { title: "Подивіться PICSELL на своїх точках", text: "30 хвилин онлайн: покажемо застосунок, кабінет супервайзера й розпізнавання полиці на прикладі вашої категорії.", href: "/demo/", button: "Замовити демо" }
 ---
 ## Два значення слова

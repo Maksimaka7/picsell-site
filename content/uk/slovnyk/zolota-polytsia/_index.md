@@ -8,7 +8,7 @@ url: "/slovnyk/zolota-polytsia/"
 term: "Золота полиця"
 h1: "Золота полиця в магазині — що це"
 definition: "Золота полиця — це полиці стелажа на рівні очей і рук покупця, приблизно від 1,2 до 1,7 метра від підлоги, з яких товар беруть найчастіше."
-related: ["planohrama", "merchandayzynh", "treid-marketynh"]
+related: ["planohrama", "merchandayzynh", "treid-marketynh", "feisynh"]
 cta: { title: "Перевірте розпізнавання на своїх полицях", text: "Надішліть 20 фото полиць на info@picsell.ai — покажемо, що на них бачить Vision AI: товари, порожні місця, частку полиці.", href: "/vision-ai/", button: "Як працює Vision AI" }
 ---
 ## Чому вона «золота»

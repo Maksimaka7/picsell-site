@@ -8,7 +8,7 @@ url: "/slovnyk/planohrama/"
 term: "Планограма"
 h1: "Планограма — що це і навіщо вона магазину"
 definition: "Планограма — це схема, яка показує, де на полиці має стояти кожен товар, у скільки рядів (фейсингів) і на якій висоті."
-related: ["zolota-polytsia", "merchandayzynh", "out-of-stock"]
+related: ["zolota-polytsia", "merchandayzynh", "out-of-stock", "feisynh", "chastka-polytsi"]
 cta: { title: "Перевірте розпізнавання на своїх полицях", text: "Надішліть 20 фото полиць на info@picsell.ai — покажемо, що на них бачить Vision AI: товари, порожні місця, частку полиці.", href: "/vision-ai/", button: "Як працює Vision AI" }
 ---
 ## Що вказують у планограмі
