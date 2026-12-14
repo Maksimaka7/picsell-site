@@ -8,7 +8,7 @@ url: "/slovnyk/out-of-stock/"
 term: "Out of stock (OOS)"
 h1: "Out of stock (OOS) — що це і як його рахувати"
 definition: "Out of stock (OOS) — це ситуація, коли товару, який має продаватися в магазині, немає на полиці в момент, коли покупець хоче його купити."
-related: ["planohrama", "dystrybutsiya", "merchandayzynh"]
+related: ["planohrama", "dystrybutsiya", "merchandayzynh", "chyslova-i-zvazhena-dystrybutsiya"]
 cta: { title: "Перевірте розпізнавання на своїх полицях", text: "Надішліть 20 фото полиць на info@picsell.ai — покажемо, що на них бачить Vision AI: товари, порожні місця, частку полиці.", href: "/vision-ai/", button: "Як працює Vision AI" }
 ---
 ## OOS і OSA
