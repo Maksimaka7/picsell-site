@@ -86,6 +86,18 @@
   .sv-sec{padding-top:52px;}
   .sv-cta{padding:26px 20px;}
 }
+@media(max-width:768px){
+  /* Phones: the form follows the headline and lead instead of sitting below the whole left column. */
+  .sv-hero{gap:16px;}
+  .sv-hero>div:first-child{display:contents;}
+  .sv-hero>div>*{order:7;}
+  .sv-hero .sv-eyebrow{order:1;}
+  .sv-hero h1{order:2;margin-bottom:0;}
+  .sv-hero .sv-lead{order:3;margin-bottom:0;}
+  .sv-hero .sv-card{order:4;margin:8px 0 12px;}
+  .sv-hero .sv-points{order:5;}
+}
+#svCard{scroll-margin-top:88px;}
 @media(max-width:480px){.sv-card{padding:22px 18px;}.sv-lead{font-size:16px;}.sv-stat b{font-size:23px;}}
 
 /* ── product screen (partials/mock-*.html) ─────────────────────────────── */
@@ -312,6 +324,22 @@
 {{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qa | jsonify | safeJS }}
 </script>
 
+<script>
+/* This page has its own form: the header, burger-menu and bottom-bar demo buttons lead to it, not to /demo/. */
+document.addEventListener('DOMContentLoaded',function(){
+  var card=document.getElementById('svCard'); if(!card) return;
+  document.querySelectorAll('#header a[href$="/demo/"], .mobile-nav a[href$="/demo/"], .mcb a[data-mcb="demo"]').forEach(function(a){
+    a.setAttribute('href','#svCard');
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      card.scrollIntoView({behavior:'smooth',block:'start'});
+      var f=card.querySelector('input'); if(f) setTimeout(function(){f.focus({preventScroll:true});},450);
+      var mn=document.getElementById('mobileNav'),hb=document.getElementById('hamburger');
+      if(mn) mn.classList.remove('open'); if(hb) hb.classList.remove('open');
+    });
+  });
+});
+</script>
 <script>
 (function(){
   var btn=document.getElementById('svSubmit'); if(!btn) return;

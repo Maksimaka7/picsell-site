@@ -68,6 +68,18 @@
   .lp-grid3{grid-template-columns:minmax(0,1fr);}
   .lp-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+@media(max-width:768px){
+  /* Phones: the form follows the headline and lead instead of sitting below the whole left column. */
+  .lp-hero{gap:16px;}
+  .lp-hero>div:first-child{display:contents;}
+  .lp-hero>div>*{order:7;}
+  .lp-hero .lp-eyebrow{order:1;}
+  .lp-hero h1{order:2;margin-bottom:0;}
+  .lp-hero .lp-lead{order:3;margin-bottom:0;}
+  .lp-hero .lp-card{order:4;margin:8px 0 12px;}
+  .lp-hero .lp-points{order:5;}
+}
+#lpCard{scroll-margin-top:88px;}
 @media(max-width:480px){.lp-card{padding:22px 18px;}.lp-lead{font-size:16px;}}
 </style>
 {{ end }}
@@ -158,6 +170,22 @@
 {{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qa | jsonify | safeJS }}
 </script>
 
+<script>
+/* This page has its own form: the header, burger-menu and bottom-bar demo buttons lead to it, not to /demo/. */
+document.addEventListener('DOMContentLoaded',function(){
+  var card=document.getElementById('lpCard'); if(!card) return;
+  document.querySelectorAll('#header a[href$="/demo/"], .mobile-nav a[href$="/demo/"], .mcb a[data-mcb="demo"]').forEach(function(a){
+    a.setAttribute('href','#lpCard');
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      card.scrollIntoView({behavior:'smooth',block:'start'});
+      var f=card.querySelector('input'); if(f) setTimeout(function(){f.focus({preventScroll:true});},450);
+      var mn=document.getElementById('mobileNav'),hb=document.getElementById('hamburger');
+      if(mn) mn.classList.remove('open'); if(hb) hb.classList.remove('open');
+    });
+  });
+});
+</script>
 <script>
 (function(){
   var btn=document.getElementById('lpSubmit'); if(!btn) return;
